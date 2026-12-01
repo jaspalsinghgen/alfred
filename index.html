@@ -32,7 +32,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .ticker-inner{display:inline-block;animation:tick 65s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:9px}
 .ti{display:inline-block;padding:0 18px}
 .gurbani{border-bottom:1px solid var(--bdr);background:var(--bg1);padding:7px 16px 6px;text-align:center}
-.gb-g{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:15px;font-weight:600;color:var(--acc);letter-spacing:.02em;line-height:1.5}
+.gb-g{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:14px;font-weight:600;color:var(--acc);letter-spacing:.02em;line-height:1.5}
 .gb-e{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--tx3);letter-spacing:.08em;margin-top:1px}
 .ts{color:var(--acc);font-weight:600}.tv{color:var(--tx2)}.tup{color:var(--acc);margin-left:3px}.tdn{color:var(--rd);margin-left:3px}
 @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -138,6 +138,44 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .igs-dates{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--tx3);margin:2px 0 3px;letter-spacing:.04em}
 .igs-dates b{color:var(--tx2);font-weight:600}
 
+
+
+/* OPERATING SYSTEM DASHBOARD */
+.os-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.os-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:16px 18px}
+.os-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.os-t{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.os-s{font-size:11px;color:var(--tx3)}
+.os-one{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid var(--bdr2);color:var(--tx);font-family:inherit;font-size:19px;font-weight:600;padding:4px 0 8px;outline:none}
+.os-one::placeholder{color:var(--tx3);font-weight:400}
+.os-li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--bdr)}
+.os-li:last-child{border-bottom:0}
+.os-li input[type=checkbox]{margin-top:3px;accent-color:var(--acc)}
+.os-li .tx{flex:1;font-size:13px;color:var(--tx);line-height:1.45;outline:none;min-width:0}
+.os-li.done .tx{color:var(--tx3);text-decoration:line-through}
+.os-li .del{background:transparent;border:0;color:var(--tx3);cursor:pointer;font-size:12px;opacity:0}
+.os-li:hover .del{opacity:1}
+.os-st{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--bdr2);border-radius:10px;padding:2px 8px;cursor:pointer;background:transparent;color:var(--tx3);white-space:nowrap}
+.os-st.p{color:var(--am);border-color:var(--am)}
+.os-st.d{color:var(--acc);border-color:var(--acc3)}
+.os-add{display:flex;gap:6px;margin-top:8px}
+.os-add input{flex:1;background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:6px 9px;color:var(--tx);font-family:inherit;font-size:12px;outline:none}
+.os-rule{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px;color:var(--tx);line-height:1.45}
+.os-rule .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--acc);min-width:18px;font-weight:600}
+.os-now{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr);cursor:pointer}
+.os-now:last-child{border-bottom:0}
+.os-now:hover .l{color:var(--acc)}
+.os-now .l{font-size:13px;color:var(--tx)}
+.os-now .d{font-size:11.5px;color:var(--tx3);margin-top:2px}
+.os-now .v{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--tx3);min-width:28px;text-align:right}
+.os-now .v.hot{color:var(--rd)}
+.os-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.os-num{background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px}
+.os-num .v{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--acc)}
+.os-num .l{font-size:11px;color:var(--tx3);margin-top:2px}
+.os-old{margin-top:6px}
+.os-old summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);font-weight:600;padding:8px 0}
+@media(max-width:1000px){.os-grid,.os-nums{grid-template-columns:minmax(0,1fr)}}
 
 /* INBOX PIPELINES */
 .ib-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -339,8 +377,8 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 
 <div class="wrap">
 <div class="gurbani" aria-label="Mool Mantar">
-  <div class="gb-g" lang="pa">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>
-  <div class="gb-e">Ik Onkar Sat Naam Karta Purakh Nirbhau Nirvair Akaal Moorat Ajooni Saibhang Gur Prasad</div>
+  <div class="gb-g" lang="pa">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥ ਜਪੁ ॥ ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥ ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥</div>
+  <div class="gb-e">Ik Onkar Sat Naam Karta Purakh Nirbhau Nirvair Akaal Moorat Ajooni Saibhang Gur Prasad. Jap. Aad Sach Jugaad Sach. Hai Bhi Sach Nanak Hosi Bhi Sach.</div>
   <div id="ticker" style="display:none"></div>
 </div>
 <div class="body">
@@ -386,9 +424,11 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
     <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:14px">⌕</span>
     <div id="master-results" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg1);border:1px solid var(--bdr2);border-top:none;border-radius:0 0 2px 2px;z-index:200;max-height:320px;overflow-y:auto;box-shadow:0 4px 12px var(--shadow)"></div>
   </div>
-  <div class="g4">
+  <div id="os"></div>
+  <details class="os-old"><summary>Pipeline numbers</summary>
+  <div class="g4" style="margin-top:12px">
     <div class="kpi"><div class="kv" id="k-active">—</div><div class="kl">Active Leads</div><div class="ks" id="k-sub"></div></div>
-    <div class="kpi am"><div class="kv">$28.1K+</div><div class="kl">2026 Contracted</div><div class="ks">25 signed · $14K+ deposits due</div></div>
+    <div class="kpi am"><div class="kv" id="k-booked">$0</div><div class="kl">Booked revenue</div><div class="ks">from the revenue tracker</div></div>
     <div class="kpi"><div class="kv" id="k-won">—</div><div class="kl">CRM Closed</div><div class="ks" id="k-wons"></div></div>
     <div class="kpi rd"><div class="kv" id="k-hot">—</div><div class="kl">Urgent / Hot</div><div class="ks">need action now</div></div>
   </div>
@@ -402,6 +442,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
     <div class="box"><div class="btitle">Status Distribution</div><div id="bar-st"></div></div>
     <div class="box"><div class="btitle">2026 Revenue by Month (confirmed)</div><canvas id="rev-c" height="145"></canvas></div>
   </div>
+  </details>
 </div>
 
 <!-- ANALYTICS -->
@@ -716,6 +757,7 @@ async function loadSynced(manual){
     if(!r.ok) throw new Error('HTTP '+r.status);
     SYNCED=await r.json(); igsLoadedAt=new Date();
     renderInbox('ig');
+    if(document.getElementById('pg-dash').classList.contains('on'))buildOS();
     if(document.getElementById('pg-seq').classList.contains('on'))buildSeq();
     if(!SYNCED.length){const el=document.getElementById('igs-status'); if(el) el.textContent='0 synced leads returned. The database may be paused or blocking access.';}
     if(manual) showToast('IG leads refreshed');
@@ -926,6 +968,97 @@ function ibManual(pipe,id,status){
   try{autoDeposit(c,prev);}catch(e){}
   IB[pipe].sel=null;renderInbox(pipe);buildTicker();showToast(status==='closed'?'Marked booked':'Marked lost');
 }
+
+// ─── OPERATING SYSTEM (dashboard) ─────────────────────────────────────────────
+const OS_DEFAULT={one:'',today:[],
+  priorities:[
+    {id:'p1',t:'Stand up the Long Island and NYC fulfillment pods so events run without Jaspal or Rahmi on site',s:'p'},
+    {id:'p2',t:'Corporate outreach at 50 a day to tech- and culture-forward companies (Google, Bloomberg, Delta, Salesforce)',s:'p'},
+    {id:'p3',t:'Open and expand business credit lines',s:'n'},
+    {id:'p4',t:'Boba wholesale pilot with Tex\'s, then 5 to 10 stores',s:'n'},
+    {id:'p5',t:'HoneyBook reconciliation so no signed event is ever missed',s:'n'}],
+  rules:[
+    'Every lead gets a human reply within 24 hours. Speed is the product.',
+    'Nothing is booked until the HoneyBook agreement is signed and the deposit is in. Then it goes on the calendar with total, guest count and flavors.',
+    '50% upfront, the balance the day before. No exceptions without a reason written down.',
+    'If it is not on this page, it waits until Friday. Park it in Not now.',
+    'Founders sell and build systems. Operators run events.',
+    'Volume pricing stays internal. Quote bands, not per-person rates.'],
+  later:[]};
+function osData(){if(!D.os)D.os=JSON.parse(JSON.stringify(OS_DEFAULT));return D.os;}
+function osSave(){save();}
+function osSet(k,v){osData()[k]=v;osSave();}
+function osNow(){
+  const live=SYNCED.filter(x=>!['closed','lost'].includes(x.stage));
+  const needs=live.filter(x=>(x.flags||[]).includes('NEEDS_REPLY')||x.stage==='urgent');
+  const oldest=needs.reduce((m,x)=>{const t=x.last_message_at?new Date(x.last_message_at):null;return t&&(!m||t<m)?t:m;},null);
+  const owed=live.filter(x=>(x.flags||[]).includes('QUOTE_OWED'));
+  const check=live.filter(x=>(x.flags||[]).includes('CHECK_IF_CLOSED'));
+  const today=new Date();today.setHours(23,59,59,999);
+  const due=live.filter(x=>x.follow_up_date&&igDate(x.follow_up_date)<=today&&!(x.flags||[]).includes('NEEDS_REPLY'));
+  const t0=new Date();t0.setHours(0,0,0,0);
+  const soon=live.filter(x=>{const d=x.event_date_iso?igDate(x.event_date_iso):null;return d&&d>=t0&&(d-t0)/864e5<=14;});
+  const nm=a=>a.slice(0,3).map(x=>x.name||('@'+x.handle)).join(', ')+(a.length>3?' +'+(a.length-3):'');
+  return [
+    {l:'Leads waiting on a reply',d:needs.length?(oldest?'Oldest waiting '+ibAgo(oldest)+' · ':'')+nm(needs):'Inbox is clear',v:needs.length,go:"osGo('ig','needs')"},
+    {l:'Quotes we promised and never sent',d:owed.length?nm(owed):'None owed',v:owed.length,go:"osGo('ig','active')"},
+    {l:'Leads with an event in the next 14 days',d:soon.length?nm(soon):'None',v:soon.length,go:"osGo('ig','needs')"},
+    {l:'Agreements to check: did they sign?',d:check.length?nm(check):'Nothing pending',v:check.length,go:"osGo('ig','active')"},
+    {l:'Follow-ups due today',d:due.length?nm(due):'Nothing due',v:due.length,go:"nav('seq',document.getElementById('sbi-seq'))"}];
+}
+function osGo(pipe,tab){const el=[...document.querySelectorAll('.sbi')].find(x=>x.textContent.trim().startsWith(pipe==='ig'?'IG Pipeline':pipe==='wix'?'Wix':'Corporate'));nav(pipe,el);IB[pipe].tab=tab;IB[pipe].sel=null;renderInbox(pipe);}
+function buildOS(){
+  const el=document.getElementById('os');if(!el)return;const o=osData();
+  const day=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+  const B=(D.bookings||[]),tot=B.reduce((s,b)=>s+(+b.amount||0),0);
+  const live=SYNCED.filter(x=>!['closed','lost'].includes(x.stage));
+  const nums=[[live.filter(x=>(x.flags||[]).includes('NEEDS_REPLY')||x.stage==='urgent').length,'Need a reply'],[live.length,'Open Instagram leads'],[B.length,'Bookings since Dec 1'],[rvMoney(tot),'Booked revenue']];
+  const li=(arr,key)=>arr.map((x,i)=>`<div class="os-li${x.done?' done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="osToggle('${key}',${i})" aria-label="Done"><div class="tx" contenteditable="true" onblur="osEdit('${key}',${i},this.innerText)">${ibEsc(x.t)}</div><button class="del" aria-label="Remove" onclick="osDel('${key}',${i})">✕</button></div>`).join('');
+  const stLab={n:'Not started',p:'In progress',d:'Done'};
+  el.innerHTML=`
+  <div class="os-grid">
+    <div class="os-card">
+      <div class="os-h"><span class="os-t">The one thing · ${day}</span><span class="os-s">If this gets done, today was a win</span></div>
+      <input class="os-one" value="${ibEsc(o.one)}" placeholder="Write the single most important outcome for today" onchange="osSet('one',this.value)">
+      <div class="os-h" style="margin-top:14px"><span class="os-t">Then these, in order</span><span class="os-s">Max 3</span></div>
+      ${li(o.today,'today')}
+      ${o.today.length<3?`<div class="os-add"><input id="os-today-in" placeholder="Add a priority for today" onkeydown="if(event.key==='Enter')osAdd('today')"><button class="ib-btn" onclick="osAdd('today')">Add</button></div>`:''}
+    </div>
+    <div class="os-card">
+      <div class="os-h"><span class="os-t">Needs you now</span><span class="os-s">Live from the pipeline</span></div>
+      ${osNow().map(n=>`<div class="os-now" onclick="${n.go}"><div><div class="l">${n.l}</div><div class="d">${ibEsc(n.d)}</div></div><div class="v${n.v?' hot':''}">${n.v}</div></div>`).join('')}
+    </div>
+  </div>
+  <div class="os-nums">${nums.map(n=>`<div class="os-num"><div class="v">${n[0]}</div><div class="l">${n[1]}</div></div>`).join('')}</div>
+  <div class="os-grid">
+    <div class="os-card">
+      <div class="os-h"><span class="os-t">This quarter's priorities</span><span class="os-s">Everything else is secondary</span></div>
+      ${o.priorities.map((x,i)=>`<div class="os-li"><div class="tx" contenteditable="true" onblur="osPEdit(${i},this.innerText)">${ibEsc(x.t)}</div><button class="os-st ${x.s==='p'?'p':x.s==='d'?'d':''}" onclick="osPStat(${i})">${stLab[x.s]||'Not started'}</button><button class="del" aria-label="Remove" onclick="osPDel(${i})">✕</button></div>`).join('')}
+      <div class="os-add"><input id="os-pri-in" placeholder="Add a priority" onkeydown="if(event.key==='Enter')osPAdd()"><button class="ib-btn" onclick="osPAdd()">Add</button></div>
+    </div>
+    <div class="os-card">
+      <div class="os-h"><span class="os-t">Operating rules</span><span class="os-s">Click any rule to edit</span></div>
+      ${o.rules.map((r,i)=>`<div class="os-rule"><span class="n">${i+1}</span><div class="tx" style="flex:1;outline:none" contenteditable="true" onblur="osREdit(${i},this.innerText)">${ibEsc(r)}</div><button class="del rv-x" aria-label="Remove rule" onclick="osRDel(${i})">✕</button></div>`).join('')}
+      <div class="os-add"><input id="os-rule-in" placeholder="Add a rule" onkeydown="if(event.key==='Enter')osRAdd()"><button class="ib-btn" onclick="osRAdd()">Add</button></div>
+    </div>
+  </div>
+  <div class="os-card" style="margin-bottom:14px">
+    <div class="os-h"><span class="os-t">Not now</span><span class="os-s">Park small or distracting items here. Review them Friday, not today.</span></div>
+    ${li(o.later,'later')||'<div class="os-s" style="padding:4px 0">Nothing parked.</div>'}
+    <div class="os-add"><input id="os-later-in" placeholder="Something on your mind that is not a priority" onkeydown="if(event.key==='Enter')osAdd('later')"><button class="ib-btn" onclick="osAdd('later')">Park it</button></div>
+  </div>`;
+}
+function osAdd(k){const i=document.getElementById('os-'+k+'-in');const v=(i.value||'').trim();if(!v)return;const o=osData();if(k==='today'&&o.today.length>=3)return;o[k].push({t:v,done:false});osSave();buildOS();}
+function osToggle(k,i){const o=osData();o[k][i].done=!o[k][i].done;osSave();buildOS();}
+function osEdit(k,i,v){const o=osData();v=v.trim();if(!v){o[k].splice(i,1);}else o[k][i].t=v;osSave();}
+function osDel(k,i){osData()[k].splice(i,1);osSave();buildOS();}
+function osPEdit(i,v){const o=osData();v=v.trim();if(v)o.priorities[i].t=v;osSave();}
+function osPStat(i){const o=osData(),nx={n:'p',p:'d',d:'n'};o.priorities[i].s=nx[o.priorities[i].s]||'p';osSave();buildOS();}
+function osPDel(i){if(!confirm('Remove this priority?'))return;osData().priorities.splice(i,1);osSave();buildOS();}
+function osPAdd(){const i=document.getElementById('os-pri-in');const v=(i.value||'').trim();if(!v)return;osData().priorities.push({id:uid(),t:v,s:'n'});osSave();buildOS();}
+function osREdit(i,v){const o=osData();v=v.trim();if(v)o.rules[i]=v;osSave();}
+function osRDel(i){if(!confirm('Remove this rule?'))return;osData().rules.splice(i,1);osSave();buildOS();}
+function osRAdd(){const i=document.getElementById('os-rule-in');const v=(i.value||'').trim();if(!v)return;osData().rules.push(v);osSave();buildOS();}
 
 // ─── REAL EVENTS DATA (Google Calendar + Jotform/HoneyBook Gmail) ─────────────
 const EVENTS=[
@@ -1398,6 +1531,8 @@ function buildDynamicAlerts(allLeads, hotLeads){
 }
 
 function buildDash(){
+  buildOS();
+  const kb=document.getElementById('k-booked');if(kb)kb.textContent=rvMoney((D.bookings||[]).reduce((s,b)=>s+(+b.amount||0),0));
   const all=[...D.ig,...D.wix,...D.corp];
   const active=all.filter(x=>!['closed','lost'].includes(x.status));
   const won=all.filter(x=>x.status==='closed');
