@@ -128,6 +128,12 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .igs-info b{color:var(--tx);font-weight:600}
 .igs-info a{color:var(--acc)}
 .igs-hint{font-size:9px;color:var(--tx3);margin-top:2px}
+.igs-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.12em;color:var(--tx3);font-weight:600}
+.igs-ctrl label{display:flex;align-items:center;gap:5px}
+.igs-ctrl select,.igs-ctrl input[type=date]{background:var(--bg2);border:1px solid var(--bdr2);border-radius:2px;padding:3px 5px;color:var(--tx);font-family:'IBM Plex Sans',sans-serif;font-size:10px;letter-spacing:0}
+.igs-ctrl .igs-chk input{accent-color:var(--acc)}
+.igs-dates{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--tx3);margin:2px 0 3px;letter-spacing:.04em}
+.igs-dates b{color:var(--tx2);font-weight:600}
 
 /* FILTERS */
 .fbar{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px}
@@ -461,6 +467,19 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
     </div>
     <div class="add-btn" onclick="openAdd('ig')">+ NEW LEAD</div>
   </div>
+  <div class="igs-ctrl">
+    <label>SORT <select id="igs-sort" onchange="igSort=this.value;renderPipe('ig')">
+      <option value="inq_desc">Newest inquiry first</option>
+      <option value="inq_asc">Oldest inquiry first</option>
+      <option value="ev_asc">Event date: upcoming soonest</option>
+      <option value="ev_desc">Event date: latest first</option>
+      <option value="act_desc">Most recent activity</option>
+    </select></label>
+    <label>INQUIRED <input type="date" id="igs-inq-from" onchange="setIgRange()"> to <input type="date" id="igs-inq-to" onchange="setIgRange()"></label>
+    <label>EVENT <input type="date" id="igs-ev-from" onchange="setIgRange()"> to <input type="date" id="igs-ev-to" onchange="setIgRange()"></label>
+    <label class="igs-chk"><input type="checkbox" id="igs-group" checked onchange="igGroup=this.checked;renderPipe('ig')"> GROUP BY STAGE</label>
+    <button class="fb" onclick="clearIgRange()">CLEAR DATES</button>
+  </div>
   <div class="igs-meta" id="igs-meta"><span id="igs-status">IG SYNC: loading…</span><button class="fb" onclick="loadSynced(true)">↻ REFRESH</button></div>
   <div id="ig-body"></div>
 </div>
@@ -619,6 +638,37 @@ async function sbSet(data) {
 
 // ─── IG LEADS SYNC (ig_leads table, filled hourly from Instagram DMs) ─────────
 let SYNCED=[], igsEdit=null, igsLoadedAt=null;
+let igSort='inq_desc', igGroup=true, igRange={inqFrom:'',inqTo:'',evFrom:'',evTo:''};
+const IG_MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function igDate(str){
+  if(!str) return null; const t=String(str).trim();
+  let m=t.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  m=t.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[1]-1,+m[2]);}
+  m=t.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:[a-z]{0,2})?(?:,?\s*(\d{4}))?/i);
+  if(m) return new Date(m[3]?+m[3]:2026,IG_MON[m[1].toLowerCase()],+m[2]);
+  m=t.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})/i);
+  if(m) return new Date(+m[2],IG_MON[m[1].toLowerCase()],1);
+  return null;
+}
+function cardInq(c){return c.synced&&c.raw.first_message_at?new Date(c.raw.first_message_at):null;}
+function cardEv(c){if(c.synced){const x=c.raw;return x.event_date_iso?igDate(x.event_date_iso):igDate(x.event_date);}return igDate(c.date);}
+function cardAct(c){return c.synced&&c.raw.last_message_at?new Date(c.raw.last_message_at):null;}
+function ymd(d){return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';}
+function setIgRange(){igRange={inqFrom:document.getElementById('igs-inq-from').value,inqTo:document.getElementById('igs-inq-to').value,evFrom:document.getElementById('igs-ev-from').value,evTo:document.getElementById('igs-ev-to').value};renderPipe('ig');}
+function clearIgRange(){['igs-inq-from','igs-inq-to','igs-ev-from','igs-ev-to'].forEach(i=>document.getElementById(i).value='');setIgRange();}
+function igFilterSort(leads){
+  const r=igRange;
+  if(r.inqFrom||r.inqTo) leads=leads.filter(c=>{const d=ymd(cardInq(c));return d&&(!r.inqFrom||d>=r.inqFrom)&&(!r.inqTo||d<=r.inqTo);});
+  if(r.evFrom||r.evTo) leads=leads.filter(c=>{const d=ymd(cardEv(c));return d&&(!r.evFrom||d>=r.evFrom)&&(!r.evTo||d<=r.evTo);});
+  const key={inq_desc:[cardInq,-1],inq_asc:[cardInq,1],ev_asc:[cardEv,1],ev_desc:[cardEv,-1],act_desc:[cardAct,-1]}[igSort]||[cardInq,-1];
+  if(igSort==='ev_asc'){
+    const t0=new Date();t0.setHours(0,0,0,0);
+    const rank=c=>{const d=cardEv(c);return !d?[2,0]:d>=t0?[0,d-0]:[1,-(d-0)];};
+    return leads.sort((a,b)=>{const A=rank(a),B=rank(b);return A[0]-B[0]||A[1]-B[1];});
+  }
+  return leads.sort((a,b)=>{const A=key[0](a),B=key[0](b);if(!A&&!B)return 0;if(!A)return 1;if(!B)return -1;return (A-B)*key[1];});
+}
+const IG_SORT_LABEL={inq_desc:'NEWEST INQUIRY FIRST',inq_asc:'OLDEST INQUIRY FIRST',ev_asc:'EVENT DATE · UPCOMING SOONEST',ev_desc:'EVENT DATE · LATEST',act_desc:'MOST RECENT ACTIVITY'};
 function sbHeaders(extra){return Object.assign({'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},extra||{});}
 const FLAG_TAG={NEEDS_REPLY:['NEEDS REPLY','tr'],CHECK_IF_CLOSED:['CHECK IF CLOSED','ta'],LIKELY_LOST:['LIKELY LOST','tr'],FOLLOW_UP_DUE:['FOLLOW UP','ta'],NEW_MESSAGE:['NEW MESSAGE','tr'],QUOTE_OWED:['QUOTE OWED','tr'],EXISTING_CLIENT:['CLIENT','tg'],OUT_OF_AREA:['OUT OF AREA','tx_']};
 async function loadSynced(manual){
@@ -627,6 +677,7 @@ async function loadSynced(manual){
     if(!r.ok) throw new Error('HTTP '+r.status);
     SYNCED=await r.json(); igsLoadedAt=new Date();
     setIgsStatus();
+    if(!SYNCED.length){const el=document.getElementById('igs-status'); if(el) el.textContent='IG SYNC: 0 LEADS RETURNED · DATABASE MAY BE BLOCKING ACCESS OR PAUSED';}
     renderPipe('ig');
     if(manual) showToast('IG leads refreshed');
   }catch(e){
@@ -653,6 +704,7 @@ function syncedCardHTML(c){
   const due=x.follow_up_date&&x.follow_up_date<=todayStr()&&!['closed','lost'].includes(x.stage);
   return `<div class="card ${cfg.c}" onclick="openSynced('${x.handle.replace(/'/g,"\\'")}')">
     <div class="ct"><span class="cn">${c.name}</span><span class="cd">${x.event_date||'—'}</span></div>
+    <div class="igs-dates"><b>INQUIRED</b> ${x.first_message_at?new Date(x.first_message_at).toLocaleDateString([], {month:'short',day:'numeric'}):'—'} · <b>EVENT</b> ${cardEv(c)?cardEv(c).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):(x.event_date||'TBD')} · <b>LAST</b> ${x.last_message_at?hrsAgo(x.last_message_at).toLowerCase()+' ago':'—'}</div>
     ${(x.guests||x.location)?`<div class="cv">${x.guests?x.guests+' guests · ':''}${x.location||''}</div>`:''}
     ${x.items||x.event_type?`<div class="cs_">${[x.event_type,x.items].filter(Boolean).join(' · ')}</div>`:''}
     ${c.contact?`<div class="ccon">${c.contact}</div>`:''}
@@ -1684,10 +1736,19 @@ function renderPipe(pipe){
   if(pipe==='ig'&&f==='needs'){leads=leads.filter(x=>x.synced&&(x.raw.flags||[]).includes('NEEDS_REPLY')&&!['closed','lost'].includes(x.status));st_f='all';}
   if(pipe==='ig'&&f==='followup'){const t=todayStr();leads=leads.filter(x=>x.synced&&x.raw.follow_up_date&&x.raw.follow_up_date<=t&&!['closed','lost'].includes(x.status));st_f='all';}
   const order=PO[pipe];let html='';
+  if(pipe==='ig'){
+    leads=igFilterSort(leads);
+    if(!igGroup){
+      const g=leads.filter(x=>st_f==='all'||x.status===st_f);
+      if(g.length){html+=`<div class="sh"><div class="sl"></div><div class="st">ALL LEADS · ${IG_SORT_LABEL[igSort]}</div><div class="sn">${g.length}</div><div class="sl"></div></div><div class="g3">`;
+        for(const x of g)html+=(x.synced?syncedCardHTML(x):cardHTML(x));html+='</div>';}
+      if(!html)html='<div style="text-align:center;padding:32px;color:var(--tx3);font-size:9px;font-family:IBM Plex Mono,monospace;letter-spacing:.1em">NO LEADS MATCH FILTER</div>';
+      con.innerHTML=html;updateMeta();return;
+    }
+  }
   for(const st of order){
     if(st_f!=='all'&&st_f!==st)continue;
     const g=leads.filter(x=>x.status===st);if(!g.length)continue;
-    if(pipe==='ig')g.sort((a,b)=>(b.synced?(b.raw.last_message_at||''):'')>(a.synced?(a.raw.last_message_at||''):'')?1:-1);
     html+=`<div class="sh"><div class="sl"></div><div class="st">${SLB[st]||st.toUpperCase()}</div><div class="sn">${g.length}</div><div class="sl"></div></div><div class="g3">`;
     for(const x of g)html+=(pipe==='corp'?corpCardHTML(x):(x.synced?syncedCardHTML(x):cardHTML(x)));html+='</div>';
   }
