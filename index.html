@@ -135,6 +135,67 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .igs-dates{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--tx3);margin:2px 0 3px;letter-spacing:.04em}
 .igs-dates b{color:var(--tx2);font-weight:600}
 
+
+/* INBOX PIPELINES */
+.ib-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ib-title{font-size:16px;font-weight:600;color:var(--tx);margin-right:auto;letter-spacing:-.01em}
+.ib-sub{font-size:11px;font-weight:400;color:var(--tx3);margin-left:8px}
+.ib-search{background:var(--bg2);border:1px solid var(--bdr);border-radius:4px;padding:7px 10px;color:var(--tx);font-size:12px;width:230px;outline:none;font-family:inherit}
+.ib-search:focus{border-color:var(--acc3)}
+.ib-sel,.ib-btn{background:var(--bg1);border:1px solid var(--bdr2);border-radius:4px;padding:7px 11px;color:var(--tx);font-size:12px;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+.ib-btn:hover,.ib-sel:hover{border-color:var(--acc3)}
+.ib-btn.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.ib-btn.on{background:var(--accdim);border-color:var(--acc3);color:var(--acc)}
+.ib-tabs{display:flex;gap:2px;margin-bottom:10px;flex-wrap:wrap}
+.ib-tab{background:transparent;border:0;border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--tx2);cursor:pointer;font-family:inherit}
+.ib-tab:hover{background:var(--bg2)}
+.ib-tab.on{background:var(--accdim);color:var(--acc);font-weight:600}
+.ib-tab .n{margin-left:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--tx3)}
+.ib-tab .n.hot{color:var(--rd);font-weight:600}
+.ib-types .ib-tab{font-size:11.5px;padding:5px 10px}
+.ib-chips{gap:26px;flex-wrap:wrap;background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.ib-chips .lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin-bottom:6px}
+.ib-chip{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:4px 11px;font-size:11.5px;color:var(--tx2);cursor:pointer;font-family:inherit;margin:0 4px 4px 0}
+.ib-chip.on{background:var(--accdim);border-color:var(--acc3);color:var(--acc);font-weight:600}
+.ib-wrap{display:flex;gap:14px;align-items:flex-start}
+.ib-list{flex:1;min-width:0;background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;overflow:hidden}
+.ib-head,.ib-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 82px 128px;gap:14px}
+.ib-head{padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);border-bottom:1px solid var(--bdr);font-weight:600}
+.ib-row{padding:12px 16px;border-bottom:1px solid var(--bdr);cursor:pointer;align-items:start}
+.ib-row:last-child{border-bottom:0}
+.ib-row:hover{background:var(--bg2)}
+.ib-row.on{background:var(--accdim)}
+.ib-name{font-size:13px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-src{font-size:10.5px;font-weight:400;color:var(--tx3);margin-left:6px}
+.ib-st{font-size:12px;color:var(--tx2);line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib-dot{width:7px;height:7px;border-radius:50%;background:var(--rd);display:inline-block;margin-right:7px;vertical-align:1px}
+.ib-c{font-size:12px;color:var(--tx)}
+.ib-m{font-size:11px;color:var(--tx3);margin-top:2px}
+.ib-w{color:var(--rd);font-weight:600}
+.noinq .ib-head,.noinq .ib-row{grid-template-columns:minmax(0,1fr) 112px 128px}
+.noinq .ib-inq{display:none}
+.ib-empty{padding:40px;text-align:center;color:var(--tx3);font-size:12px}
+.ib-panel{flex:0 0 360px;background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:18px;position:sticky;top:0;max-height:calc(100vh - 150px);overflow-y:auto;box-sizing:border-box}
+.ib-panel:empty{display:none}
+.ib-ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ib-pn{font-size:17px;font-weight:600;color:var(--tx);line-height:1.25}
+.ib-ps{font-size:11.5px;color:var(--tx3);margin-top:3px}
+.ib-ps a{color:var(--acc)}
+.ib-x{background:transparent;border:1px solid var(--bdr2);border-radius:4px;color:var(--tx2);cursor:pointer;padding:2px 8px;font-size:12px}
+.ib-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);margin:16px 0 5px;font-weight:600}
+.ib-txt{font-size:12.5px;color:var(--tx);line-height:1.55}
+.ib-tl{border-left:2px solid var(--bdr2);padding-left:12px;display:flex;flex-direction:column;gap:9px}
+.ib-tl .d{font-size:11px;color:var(--tx3)}
+.ib-tl .w{font-weight:600;color:var(--acc)}
+.ib-tl .w.them{color:var(--am)}
+.ib-kv{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 10px;font-size:12px}
+.ib-kv span:nth-child(odd){color:var(--tx3)}
+.ib-kv span:nth-child(even){color:var(--tx)}
+.ib-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.ib-panel textarea,.ib-panel input[type=date]{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--bdr2);border-radius:4px;padding:8px 9px;color:var(--tx);font-family:inherit;font-size:12px;outline:none}
+.ib-panel textarea{min-height:64px;resize:vertical}
+@media(max-width:1100px){.ib-wrap{flex-direction:column}.ib-panel{flex:none;width:100%;position:static;max-height:none}.ib-head,.ib-row{grid-template-columns:minmax(0,1fr) 96px 110px}.ib-hide{display:none}.ib-search{width:100%}}
+
 /* FILTERS */
 .fbar{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:10px}
 .fb{font-family:'IBM Plex Mono',monospace;font-size:8px;padding:3px 9px;border-radius:2px;border:1px solid var(--bdr);background:transparent;color:var(--tx3);cursor:pointer;letter-spacing:.1em;text-transform:uppercase;font-weight:600;transition:all .1s}
@@ -451,81 +512,51 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 
 <!-- IG PIPELINE -->
 <div class="pg" id="pg-ig">
-  <div class="srch"><input type="text" placeholder="Search IG leads..." oninput="doSearch('ig',this.value)"></div>
-  <div class="sec-acts">
-    <div class="fbar" id="fbar-ig">
-      <button class="fb on" onclick="setF('ig','all',this)">ALL</button>
-      <button class="fb" onclick="setF('ig','needs',this)">NEEDS REPLY</button>
-      <button class="fb" onclick="setF('ig','followup',this)">FOLLOW UP TODAY</button>
-      <button class="fb" onclick="setF('ig','urgent',this)">URGENT</button>
-      <button class="fb" onclick="setF('ig','hot',this)">HOT</button>
-      <button class="fb" onclick="setF('ig','clarify',this)">CLARIFY</button>
-      <button class="fb" onclick="setF('ig','pending',this)">PENDING</button>
-      <button class="fb" onclick="setF('ig','nurture',this)">NURTURE</button>
-      <button class="fb" onclick="setF('ig','closed',this)">CLOSED</button>
-      <button class="fb" onclick="setF('ig','lost',this)">LOST</button>
-    </div>
-    <div class="add-btn" onclick="openAdd('ig')">+ NEW LEAD</div>
+  <div class="ib-top">
+    <div class="ib-title">Instagram leads <span class="ib-sub" id="igs-status">Loading…</span></div>
+    <input class="ib-search" type="text" placeholder="Search name, handle or status" oninput="ibSearch('ig',this.value)">
+    <select class="ib-sel" id="ig-sort" onchange="ibSet('ig','sort',this.value)">
+      <option value="inq_desc">Newest inquiry</option><option value="inq_asc">Oldest inquiry</option><option value="ev_asc">Event date, soonest</option><option value="act_desc">Recent activity</option>
+    </select>
+    <button class="ib-btn" id="ig-dbtn" onclick="ibToggleDates('ig')">Dates</button>
+    <button class="ib-btn pri" onclick="openAdd('ig')">+ New lead</button>
   </div>
-  <div class="igs-ctrl">
-    <label>SORT <select id="igs-sort" onchange="igSort=this.value;renderPipe('ig')">
-      <option value="inq_desc">Newest inquiry first</option>
-      <option value="inq_asc">Oldest inquiry first</option>
-      <option value="ev_asc">Event date: upcoming soonest</option>
-      <option value="ev_desc">Event date: latest first</option>
-      <option value="act_desc">Most recent activity</option>
-    </select></label>
-    <label>INQUIRED <input type="date" id="igs-inq-from" onchange="setIgRange()"> to <input type="date" id="igs-inq-to" onchange="setIgRange()"></label>
-    <label>EVENT <input type="date" id="igs-ev-from" onchange="setIgRange()"> to <input type="date" id="igs-ev-to" onchange="setIgRange()"></label>
-    <label class="igs-chk"><input type="checkbox" id="igs-group" checked onchange="igGroup=this.checked;renderPipe('ig')"> GROUP BY STAGE</label>
-    <button class="fb" onclick="clearIgRange()">CLEAR DATES</button>
-  </div>
-  <div class="igs-meta" id="igs-meta"><span id="igs-status">IG SYNC: loading…</span><button class="fb" onclick="loadSynced(true)">↻ REFRESH</button></div>
-  <div id="ig-body"></div>
+  <div class="ib-chips" id="ig-dates" style="display:none"></div>
+  <div class="ib-tabs" id="ig-tabs"></div>
+  <div class="ib-wrap"><div class="ib-list" id="ig-body"></div><div class="ib-panel" id="ig-panel"></div></div>
 </div>
 
 <!-- WIX PIPELINE -->
 <div class="pg" id="pg-wix">
-  <div class="srch"><input type="text" placeholder="Search Wix / email leads..." oninput="doSearch('wix',this.value)"></div>
-  <div class="sec-acts">
-    <div class="fbar" id="fbar-wix">
-      <button class="fb on" onclick="setF('wix','all',this)">ALL</button>
-      <button class="fb" onclick="setF('wix','hot',this)">HOT</button>
-      <button class="fb" onclick="setF('wix','urgent',this)">URGENT</button>
-      <button class="fb" onclick="setF('wix','reengage',this)">RE-ENGAGE</button>
-      <button class="fb" onclick="setF('wix','clarify',this)">CLARIFY</button>
-      <button class="fb" onclick="setF('wix','oos',this)">OOS</button>
-      <button class="fb" onclick="setF('wix','closed',this)">CLOSED</button>
-      <button class="fb" onclick="setF('wix','lost',this)">LOST</button>
-    </div>
-    <div class="add-btn" onclick="openAdd('wix')">+ NEW LEAD</div>
+  <div class="ib-top">
+    <div class="ib-title">Wix / email leads</div>
+    <input class="ib-search" type="text" placeholder="Search name, venue or notes" oninput="ibSearch('wix',this.value)">
+    <select class="ib-sel" id="wix-sort" onchange="ibSet('wix','sort',this.value)">
+      <option value="inq_desc">Newest inquiry</option><option value="inq_asc">Oldest inquiry</option><option value="ev_asc">Event date, soonest</option><option value="act_desc">Recent activity</option>
+    </select>
+    <button class="ib-btn" id="wix-dbtn" onclick="ibToggleDates('wix')">Dates</button>
+    <button class="ib-btn pri" onclick="openAdd('wix')">+ New lead</button>
   </div>
-  <div id="wix-body"></div>
+  <div class="ib-chips" id="wix-dates" style="display:none"></div>
+  <div class="ib-tabs" id="wix-tabs"></div>
+  <div class="ib-wrap"><div class="ib-list" id="wix-body"></div><div class="ib-panel" id="wix-panel"></div></div>
 </div>
 
 <!-- CORPORATE / ORGS PIPELINE -->
 <div class="pg" id="pg-corp">
-  <div class="srch"><input type="text" placeholder="Search corporate, student org, civic leads..." oninput="doSearch('corp',this.value)"></div>
-  <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
-    <div class="fbar" id="fbar-corp">
-      <button class="fb on" onclick="setF('corp','all',this)">ALL</button>
-      <button class="fb" onclick="setF('corp','hot',this)">HOT</button>
-      <button class="fb" onclick="setF('corp','pending',this)">PENDING</button>
-      <button class="fb" onclick="setF('corp','closed',this)">CLOSED</button>
-      <button class="fb" onclick="setF('corp','lost',this)">LOST</button>
-    </div>
-    <div style="display:flex;gap:4px;margin-left:auto">
-      <div class="fb on" id="corp-f-all" onclick="filterCorpType('all',this)" style="cursor:pointer">ALL TYPES</div>
-      <div class="fb" id="corp-f-student" onclick="filterCorpType('student',this)" style="cursor:pointer">STUDENT ORG</div>
-      <div class="fb" id="corp-f-corporate" onclick="filterCorpType('corporate',this)" style="cursor:pointer">CORPORATE</div>
-      <div class="fb" id="corp-f-civic" onclick="filterCorpType('civic',this)" style="cursor:pointer">CIVIC / OTHER</div>
-    </div>
+  <div class="ib-top">
+    <div class="ib-title">Corporate and orgs</div>
+    <input class="ib-search" type="text" placeholder="Search name, org or notes" oninput="ibSearch('corp',this.value)">
+    <select class="ib-sel" id="corp-sort" onchange="ibSet('corp','sort',this.value)">
+      <option value="inq_desc">Newest inquiry</option><option value="inq_asc">Oldest inquiry</option><option value="ev_asc">Event date, soonest</option><option value="act_desc">Recent activity</option>
+    </select>
+    <button class="ib-btn" id="corp-dbtn" onclick="ibToggleDates('corp')">Dates</button>
+    <button class="ib-btn pri" onclick="openAdd('corp')">+ New lead</button>
   </div>
-  <div class="sec-acts" style="margin-bottom:8px">
-    <div style="font-size:9px;color:var(--tx3);font-family:'IBM Plex Mono',monospace;letter-spacing:.1em">TRACKING: Student Orgs · Corporate Events · Civic / Community Organizations</div>
-    <div class="add-btn" onclick="openAdd('corp')">+ NEW ORG LEAD</div>
-  </div>
-  <div id="corp-body"></div>
+  <div class="ib-chips" id="corp-dates" style="display:none"></div>
+  <div class="ib-tabs" id="corp-tabs"></div>
+  <div class="ib-tabs ib-types" id="corp-types"></div>
+  <div class="ib-wrap"><div class="ib-list" id="corp-body"></div><div class="ib-panel" id="corp-panel"></div></div>
 </div>
 
 </div></div></div></div>
@@ -573,30 +604,6 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
       <button class="btn btn-g" onclick="saveCard()">SAVE</button>
       <button class="btn btn-n" onclick="closeModal()">CANCEL</button>
       <button class="btn btn-r" id="del-btn" onclick="deleteCard()">DELETE</button>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="igs-overlay" onclick="if(event.target===this)closeSynced()">
-  <div class="modal">
-    <div class="mtitle" id="igs-title">IG LEAD</div>
-    <div id="igs-info" class="igs-info"></div>
-    <div class="r2">
-      <div class="field"><label>Stage</label>
-        <select id="igs-stage">
-          <option value="urgent">URGENT</option><option value="hot">HOT</option><option value="clarify">CLARIFY</option>
-          <option value="pending">PENDING</option><option value="nurture">NURTURE</option><option value="closed">CLOSED / BOOKED</option><option value="lost">LOST</option>
-        </select>
-      </div>
-      <div class="field"><label>Next Follow-Up</label><input id="igs-fu" type="date"></div>
-    </div>
-    <div class="field"><label>Notes</label><textarea id="igs-notes"></textarea></div>
-    <div class="igs-hint">Saving locks the stage, so the hourly sync will not change it. Closed and Lost clear the confirm flags.</div>
-    <div class="macts">
-      <button class="btn btn-g" onclick="saveSynced()">SAVE</button>
-      <button class="btn btn-g" onclick="quickSynced('closed')">MARK BOOKED</button>
-      <button class="btn btn-r" onclick="quickSynced('lost')">MARK LOST</button>
-      <button class="btn btn-n" onclick="closeSynced()">CANCEL</button>
     </div>
   </div>
 </div>
@@ -676,9 +683,8 @@ async function loadSynced(manual){
     const r=await fetch(`${SB_URL}/rest/v1/ig_leads?select=*&order=last_message_at.desc`,{headers:sbHeaders()});
     if(!r.ok) throw new Error('HTTP '+r.status);
     SYNCED=await r.json(); igsLoadedAt=new Date();
-    setIgsStatus();
-    if(!SYNCED.length){const el=document.getElementById('igs-status'); if(el) el.textContent='IG SYNC: 0 LEADS RETURNED · DATABASE MAY BE BLOCKING ACCESS OR PAUSED';}
-    renderPipe('ig');
+    renderInbox('ig');
+    if(!SYNCED.length){const el=document.getElementById('igs-status'); if(el) el.textContent='0 synced leads returned. The database may be paused or blocking access.';}
     if(manual) showToast('IG leads refreshed');
   }catch(e){
     console.warn('ig_leads load failed:',e);
@@ -688,8 +694,7 @@ async function loadSynced(manual){
 function setIgsStatus(){
   const el=document.getElementById('igs-status'); if(!el) return;
   const newest=SYNCED.reduce((m,x)=>x.updated_at>m?x.updated_at:m,'');
-  const needs=SYNCED.filter(x=>(x.flags||[]).includes('NEEDS_REPLY')&&!['closed','lost'].includes(x.stage)).length;
-  el.textContent=`IG SYNC: ${SYNCED.length} LEADS · ${needs} NEED REPLY · LAST SYNC ${newest?new Date(newest).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—'}`;
+  el.textContent=newest?'Synced '+new Date(newest).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
 }
 function hrsAgo(ts){if(!ts)return '';const h=Math.round((Date.now()-new Date(ts))/36e5);return h<24?h+'H':Math.round(h/24)+'D';}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -744,6 +749,136 @@ async function saveSynced(stageOverride){
   catch(e){alert('Could not save this lead: '+e.message);}
 }
 function quickSynced(stage){saveSynced(stage);}
+
+// ─── INBOX PIPELINES (IG, Wix, Corporate) ────────────────────────────────────
+const IB={ig:{tab:'needs',sort:'inq_desc',evWin:'all',inqWin:'all',sel:null,dates:false},wix:{tab:'needs',sort:'ev_asc',evWin:'all',inqWin:'all',sel:null,dates:false},corp:{tab:'needs',sort:'ev_asc',evWin:'all',inqWin:'all',sel:null,dates:false,type:'all'}};
+const IB_TABS=[['needs','Needs reply'],['active','In progress'],['later','Later'],['booked','Booked'],['lost','Lost']];
+const IB_STAGE={urgent:'Urgent',hot:'Hot',clarify:'Clarify',pending:'Pending close',nurture:'Nurture',reengage:'Re-engage',oos:'Out of state',closed:'Booked',lost:'Lost'};
+function ibEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function ibFmt(d){if(!d)return '';const y=d.getFullYear(),now=new Date();return d.toLocaleDateString([], {month:'short',day:'numeric'})+(y!==now.getFullYear()?', '+y:'');}
+function ibAgo(d){if(!d)return '';const n=Math.floor((Date.now()-d)/864e5);return n<=0?'today':n===1?'1 day':n+' days';}
+function ibTabOf(status,flags){
+  if((flags||[]).includes('NEEDS_REPLY')&&!['closed','lost'].includes(status))return 'needs';
+  if(status==='urgent')return 'needs';
+  if(['hot','clarify','pending','reengage'].includes(status))return 'active';
+  if(status==='nurture')return 'later';
+  if(status==='closed')return 'booked';
+  return 'lost';
+}
+function ibItems(pipe){
+  const out=[];
+  const src=pipe==='corp'?D.corp:D[pipe];
+  const manualHandles=new Set();
+  src.forEach(c=>{
+    if(c.handle)manualHandles.add(c.handle.replace('@','').toLowerCase());
+    if(pipe==='corp'&&IB.corp.type!=='all'&&(c.orgtype||'corporate')!==IB.corp.type)return;
+    out.push({key:'m_'+c.id,synced:false,c,name:c.name||'(no name)',sub:pipe==='corp'?(c.org||(c.orgtype||'corporate')):(c.handle||''),
+      status:c.notes||'',tab:ibTabOf(c.status),inq:null,ev:igDate(c.date),evLabel:c.date&&c.date!=='TBD'?c.date:'No date',
+      lastLabel:c.last||'',lastWho:'',act:null,needs:c.status==='urgent',search:(c.name+c.venue+c.food+c.notes+c.contact+(c.handle||'')+(c.org||'')).toLowerCase()});
+  });
+  if(pipe==='ig')SYNCED.forEach(x=>{
+    if(manualHandles.has(x.handle.toLowerCase()))return;
+    const tab=ibTabOf(x.stage,x.flags),last=x.last_message_at?new Date(x.last_message_at):null,them=x.last_message_from==='them';
+    const ev=x.event_date_iso?igDate(x.event_date_iso):igDate(x.event_date);
+    out.push({key:'s_'+x.handle,synced:true,x,name:x.name?x.name:'@'+x.handle,sub:x.source==='ad'?'Holiday ad':'Inbound',
+      status:x.status_summary||x.summary||'',tab,inq:x.first_message_at?new Date(x.first_message_at):null,ev,evLabel:ev?ibFmt(ev):(x.event_date||'No date'),
+      lastLabel:last?ibFmt(last):'',lastWho:them?(tab==='needs'?(ibAgo(last)==='today'?'Them · today':'Them · waiting '+ibAgo(last)):'From them'):'From you',act:last,needs:tab==='needs'&&them,
+      search:(x.handle+' '+(x.name||'')+' '+(x.status_summary||'')+' '+(x.summary||'')+' '+(x.location||'')).toLowerCase()});
+  });
+  return out;
+}
+function ibFiltered(pipe){
+  const st=IB[pipe],q=searches[pipe]||'',t0=new Date();t0.setHours(0,0,0,0);
+  return ibItems(pipe).filter(i=>{
+    if(q&&!i.search.includes(q))return false;
+    if(st.evWin!=='all'){const d=i.ev;if(st.evWin==='none'){if(d)return false;}else{if(!d)return false;const n=(d-t0)/864e5;
+      if(st.evWin==='30'&&!(n>=0&&n<=30))return false;if(st.evWin==='90'&&!(n>=0&&n<=90))return false;if(st.evWin==='next'&&d.getFullYear()!==t0.getFullYear()+1)return false;}}
+    if(st.inqWin!=='all'){if(!i.inq)return false;if((Date.now()-i.inq)/864e5>Number(st.inqWin))return false;}
+    return true;
+  });
+}
+function ibSort(list,sort){
+  const t0=new Date();t0.setHours(0,0,0,0);
+  const by=(f,dir)=>(a,b)=>{const A=f(a),B=f(b);if(!A&&!B)return 0;if(!A)return 1;if(!B)return -1;return (A-B)*dir;};
+  if(sort==='inq_asc')return list.sort(by(i=>i.inq,1));
+  if(sort==='act_desc')return list.sort(by(i=>i.act,-1));
+  if(sort==='ev_asc'){const r=i=>!i.ev?[2,0]:i.ev>=t0?[0,+i.ev]:[1,-i.ev];return list.sort((a,b)=>{const A=r(a),B=r(b);return A[0]-B[0]||A[1]-B[1];});}
+  return list.sort(by(i=>i.inq,-1));
+}
+function renderInbox(pipe){
+  const st=IB[pipe],body=document.getElementById(pipe+'-body');if(!body)return;
+  const all=ibFiltered(pipe);
+  const tabs=document.getElementById(pipe+'-tabs');
+  if(tabs)tabs.innerHTML=IB_TABS.map(([id,l])=>{const n=all.filter(i=>i.tab===id).length;const lab=(id==='needs'&&pipe!=='ig')?'Urgent':l;
+    return `<button class="ib-tab${st.tab===id?' on':''}" onclick="ibSet('${pipe}','tab','${id}')">${lab}<span class="n${id==='needs'&&n?' hot':''}">${n}</span></button>`;}).join('');
+  if(pipe==='corp'){const tt=document.getElementById('corp-types');if(tt)tt.innerHTML=[['all','All types'],['student','Student orgs'],['corporate','Corporate'],['civic','Civic / community']].map(([v,l])=>`<button class="ib-tab${IB.corp.type===v?' on':''}" onclick="ibSet('corp','type','${v}')">${l}</button>`).join('');}
+  const dates=document.getElementById(pipe+'-dates');
+  if(dates){dates.style.display=st.dates?'flex':'none';
+    const chip=(k,v,l)=>`<button class="ib-chip${st[k]===v?' on':''}" onclick="ibSet('${pipe}','${k}','${v}')">${l}</button>`;
+    const ny=new Date().getFullYear()+1;
+    dates.innerHTML=`<div><div class="lbl">Event date</div>${chip('evWin','all','Any')}${chip('evWin','30','Next 30 days')}${chip('evWin','90','Next 90 days')}${chip('evWin','next',String(ny))}${chip('evWin','none','No date yet')}</div>`+
+      (pipe==='ig'?`<div><div class="lbl">Inquired</div>${chip('inqWin','all','Any time')}${chip('inqWin','7','Last 7 days')}${chip('inqWin','30','Last 30 days')}</div>`:'');}
+  const dbtn=document.getElementById(pipe+'-dbtn');
+  if(dbtn){const on=(st.evWin!=='all'?1:0)+(st.inqWin!=='all'?1:0);dbtn.textContent=on?'Dates · '+on+' on':'Dates';dbtn.classList.toggle('on',st.dates||on>0);}
+  const list=ibSort(all.filter(i=>i.tab===st.tab),st.sort);
+  let h=`<div class="ib-head"><span>Lead and status</span><span>Event</span><span class="ib-hide ib-inq">Inquired</span><span>Last reply</span></div>`;
+  h+=list.map(i=>`<div class="ib-row${st.sel===i.key?' on':''}" onclick="ibPick('${pipe}','${i.key}')">
+    <div style="min-width:0"><div class="ib-name">${i.needs?'<span class="ib-dot"></span>':''}${ibEsc(i.name)}${i.sub?`<span class="ib-src">${ibEsc(i.sub)}</span>`:''}</div>
+    ${i.status?`<div class="ib-st">${ibEsc(i.status)}</div>`:''}</div>
+    <div class="ib-c">${ibEsc(i.evLabel)}</div>
+    <div class="ib-c ib-hide ib-inq" style="color:var(--tx2)">${i.inq?ibFmt(i.inq):'—'}</div>
+    <div><div class="ib-c">${ibEsc(i.lastLabel)||'—'}</div>${i.lastWho?`<div class="ib-m${i.needs?' ib-w':''}">${i.lastWho}</div>`:''}</div>
+  </div>`).join('');
+  if(!list.length)h+=`<div class="ib-empty">Nothing here. Try another tab, date range or search.</div>`;
+  body.innerHTML=h;body.classList.toggle('noinq',pipe!=='ig');
+  const so=document.getElementById(pipe+'-sort');if(so)so.value=st.sort;
+  renderPanel(pipe,all);
+  if(pipe==='ig')setIgsStatus();
+  updateMeta();
+}
+function renderPanel(pipe,all){
+  const st=IB[pipe],el=document.getElementById(pipe+'-panel');if(!el)return;
+  const i=(all||ibItems(pipe)).find(z=>z.key===st.sel);
+  if(!i){el.innerHTML='';return;}
+  const kv=(k,v)=>v?`<span>${k}</span><span>${ibEsc(v)}</span>`:'';
+  if(i.synced){const x=i.x;
+    const tl=(x.touchpoints||[]).slice().reverse().map(t=>`<div><div class="d">${ibEsc(igDate(t.d)?ibFmt(igDate(t.d)):t.d)} · <span class="w${t.who==='them'?' them':''}">${t.who==='them'?'Them':'You'}</span></div><div class="ib-txt">${ibEsc(t.text)}</div></div>`).join('');
+    el.innerHTML=`<div class="ib-ph"><div><div class="ib-pn">${ibEsc(i.name)}</div><div class="ib-ps"><a href="https://www.instagram.com/${ibEsc(x.handle)}/" target="_blank">@${ibEsc(x.handle)}</a> · ${i.sub}</div></div><button class="ib-x" onclick="ibPick('${pipe}',null)" aria-label="Close">✕</button></div>
+      ${i.status?`<div class="ib-lbl">Where it stands</div><div class="ib-txt">${ibEsc(i.status)}</div>`:''}
+      ${tl?`<div class="ib-lbl">Recent touchpoints</div><div class="ib-tl">${tl}</div>`:''}
+      <div class="ib-lbl">Details</div><div class="ib-kv">${kv('Stage',IB_STAGE[x.stage]||x.stage)}${kv('Event',i.evLabel)}${kv('Guests',x.guests)}${kv('Where',x.location)}${kv('Items',x.items)}${kv('Phone',x.phone)}${kv('Email',x.email)}${kv('Inquired',i.inq?ibFmt(i.inq):'')}${kv('Last reply',i.lastLabel?i.lastLabel+(x.last_message_from==='them'?', from them':', from you'):'')}</div>
+      <div class="ib-lbl">Next follow-up</div><input type="date" id="ibs-fu" value="${x.follow_up_date||''}">
+      <div class="ib-lbl">Notes</div><textarea id="ibs-notes" placeholder="Called, sending the quote tonight">${ibEsc(x.notes||'')}</textarea>
+      <div class="ib-acts"><a class="ib-btn pri" href="https://www.instagram.com/direct/inbox/" target="_blank">Open in Instagram</a>
+        <button class="ib-btn" onclick="ibSynced('replied')">Replied</button><button class="ib-btn" onclick="ibSynced('closed')">Booked</button><button class="ib-btn" onclick="ibSynced('lost')">Lost</button><button class="ib-btn" onclick="ibSynced('save')">Save</button></div>`;
+  } else {const c=i.c;
+    el.innerHTML=`<div class="ib-ph"><div><div class="ib-pn">${ibEsc(i.name)}</div><div class="ib-ps">${ibEsc(i.sub)}</div></div><button class="ib-x" onclick="ibPick('${pipe}',null)" aria-label="Close">✕</button></div>
+      ${c.notes?`<div class="ib-lbl">Where it stands</div><div class="ib-txt">${ibEsc(c.notes)}</div>`:''}
+      <div class="ib-lbl">Details</div><div class="ib-kv">${kv('Stage',IB_STAGE[c.status]||c.status)}${kv('Event',c.date)}${kv('Guests',c.guests)}${kv('Venue',c.venue)}${kv('Services',c.food)}${kv('Quote',c.value)}${kv('Contact',c.contact)}${kv('Last touch',c.last)}</div>
+      <div class="ib-acts"><button class="ib-btn pri" onclick="openEdit('${c.id}','${c.pipe}')">Edit</button><button class="ib-btn" onclick="openSeqFromCard('${c.id}','${c.pipe}')">Message</button>
+        <button class="ib-btn" onclick="ibManual('${pipe}','${c.id}','closed')">Booked</button><button class="ib-btn" onclick="ibManual('${pipe}','${c.id}','lost')">Lost</button></div>`;
+  }
+}
+function ibPick(pipe,key){IB[pipe].sel=key;renderInbox(pipe);}
+function ibSet(pipe,k,v){IB[pipe][k]=v;if(k==='tab'||k==='type')IB[pipe].sel=null;renderInbox(pipe);}
+function ibToggleDates(pipe){IB[pipe].dates=!IB[pipe].dates;renderInbox(pipe);}
+function ibSearch(pipe,v){searches[pipe]=v.toLowerCase();renderInbox(pipe);}
+function ibFocus(pipe,id){const i=ibItems(pipe).find(z=>z.key==='m_'+id||z.key==='s_'+id);if(i){IB[pipe].tab=i.tab;IB[pipe].sel=i.key;renderInbox(pipe);}}
+async function ibSynced(action){
+  const key=IB.ig.sel;if(!key||!key.startsWith('s_'))return;const x=SYNCED.find(y=>'s_'+y.handle===key);if(!x)return;
+  const notes=document.getElementById('ibs-notes').value||null,fu=document.getElementById('ibs-fu').value||null;
+  let flags=(x.flags||[]).filter(f=>f!=='NEW_MESSAGE');const body={notes,follow_up_date:fu,updated_at:new Date().toISOString()};
+  if(action==='replied'){flags=flags.filter(f=>f!=='NEEDS_REPLY');body.stage=['urgent'].includes(x.stage)?'clarify':x.stage;body.stage_locked=true;}
+  if(action==='closed'||action==='lost'){flags=flags.filter(f=>!['CHECK_IF_CLOSED','LIKELY_LOST','NEEDS_REPLY','FOLLOW_UP_DUE','QUOTE_OWED'].includes(f));body.stage=action;body.stage_locked=true;body.follow_up_date=null;}
+  body.flags=flags;
+  try{await patchSynced(x.handle,body);if(action!=='save')IB.ig.sel=null;renderInbox('ig');showToast(action==='save'?'Saved':action==='replied'?'Marked as replied':action==='closed'?'Marked booked':'Marked lost');}
+  catch(e){alert('Could not save this lead: '+e.message);}
+}
+function ibManual(pipe,id,status){
+  const arr=pipe==='corp'?D.corp:D[pipe];const c=arr.find(x=>x.id===id);if(!c)return;const prev=c.status;c.status=status;save();
+  try{autoDeposit(c,prev);}catch(e){}
+  IB[pipe].sel=null;renderInbox(pipe);buildTicker();showToast(status==='closed'?'Marked booked':'Marked lost');
+}
 
 // ─── REAL EVENTS DATA (Google Calendar + Jotform/HoneyBook Gmail) ─────────────
 const EVENTS=[
@@ -1054,6 +1189,7 @@ function goToResult(pipe,id,name){
   } else {
     renderPipe(pipe);
   }
+  if(typeof ibFocus==='function'&&IB[pipe]){searches[pipe]='';ibFocus(pipe,id);}
 
   // Fill the pipeline search box with the name
   const pipeSearch=document.querySelector(`#pg-${pipe} input[type=text]`);
@@ -1519,23 +1655,8 @@ function filterCorpType(type,el){
   el.classList.add('on');
   renderCorpType(type);
 }
-function renderCorpType(type){
-  const con=document.getElementById('corp-body');
-  const f=filters['corp'],s=searches['corp'];
-  let leads=type==='all'?[...D.corp]:D.corp.filter(x=>(x.orgtype||'corporate')===type);
-  if(s) leads=leads.filter(x=>(x.name+x.venue+x.food+x.notes+x.contact+(x.handle||'')+(x.org||'')).toLowerCase().includes(s));
-  const order=PO['corp'];let html='';
-  for(const st of order){
-    if(f!=='all'&&f!==st)continue;
-    const g=leads.filter(x=>x.status===st);if(!g.length)continue;
-    const typeLabel={student:'STUDENT ORG',corporate:'CORPORATE',civic:'CIVIC / COMMUNITY'};
-    html+=`<div class="sh"><div class="sl"></div><div class="st">${SLB[st]||st.toUpperCase()}</div><div class="sn">${g.length}</div><div class="sl"></div></div><div class="g3">`;
-    for(const x of g)html+=corpCardHTML(x);
-    html+='</div>';
-  }
-  if(!html)html='<div style="text-align:center;padding:32px;color:var(--tx3);font-size:9px;font-family:IBM Plex Mono,monospace;letter-spacing:.1em">NO LEADS MATCH FILTER</div>';
-  if(con)con.innerHTML=html;
-}
+function renderCorpType(type){renderInbox('corp');}
+
 function corpCardHTML(c){
   const cfg=SC[c.status]||SC.pending;
   const typeColors={student:'var(--bl)',corporate:'var(--am)',civic:'var(--pu,#b06efc)'};
@@ -1723,38 +1844,7 @@ function showToast(msg){
 function setF(pipe,val,el){filters[pipe]=val;document.querySelectorAll('#fbar-'+pipe+' .fb').forEach(x=>x.classList.remove('on'));el.classList.add('on');if(pipe==='corp'){renderCorpType(activeCorpType);}else{renderPipe(pipe);}}
 function doSearch(pipe,val){searches[pipe]=val.toLowerCase();if(pipe==='corp'){renderCorpType(activeCorpType);}else{renderPipe(pipe);}}
 
-function renderPipe(pipe){
-  const con=document.getElementById(pipe+'-body');
-  const f=filters[pipe],s=searches[pipe];
-  let leads=pipe==='corp'?[...D.corp]:[...D[pipe]];
-  if(pipe==='ig'){
-    const manual=new Set(D.ig.map(x=>(x.handle||'').replace('@','').toLowerCase()).filter(Boolean));
-    leads=leads.concat(SYNCED.filter(x=>!manual.has(x.handle.toLowerCase())).map(syncedAsCard));
-  }
-  if(s)leads=leads.filter(x=>(x.name+x.venue+x.food+x.notes+x.contact+(x.handle||'')+(x.raw?(x.raw.summary||''):'')).toLowerCase().includes(s));
-  let st_f=f;
-  if(pipe==='ig'&&f==='needs'){leads=leads.filter(x=>x.synced&&(x.raw.flags||[]).includes('NEEDS_REPLY')&&!['closed','lost'].includes(x.status));st_f='all';}
-  if(pipe==='ig'&&f==='followup'){const t=todayStr();leads=leads.filter(x=>x.synced&&x.raw.follow_up_date&&x.raw.follow_up_date<=t&&!['closed','lost'].includes(x.status));st_f='all';}
-  const order=PO[pipe];let html='';
-  if(pipe==='ig'){
-    leads=igFilterSort(leads);
-    if(!igGroup){
-      const g=leads.filter(x=>st_f==='all'||x.status===st_f);
-      if(g.length){html+=`<div class="sh"><div class="sl"></div><div class="st">ALL LEADS · ${IG_SORT_LABEL[igSort]}</div><div class="sn">${g.length}</div><div class="sl"></div></div><div class="g3">`;
-        for(const x of g)html+=(x.synced?syncedCardHTML(x):cardHTML(x));html+='</div>';}
-      if(!html)html='<div style="text-align:center;padding:32px;color:var(--tx3);font-size:9px;font-family:IBM Plex Mono,monospace;letter-spacing:.1em">NO LEADS MATCH FILTER</div>';
-      con.innerHTML=html;updateMeta();return;
-    }
-  }
-  for(const st of order){
-    if(st_f!=='all'&&st_f!==st)continue;
-    const g=leads.filter(x=>x.status===st);if(!g.length)continue;
-    html+=`<div class="sh"><div class="sl"></div><div class="st">${SLB[st]||st.toUpperCase()}</div><div class="sn">${g.length}</div><div class="sl"></div></div><div class="g3">`;
-    for(const x of g)html+=(pipe==='corp'?corpCardHTML(x):(x.synced?syncedCardHTML(x):cardHTML(x)));html+='</div>';
-  }
-  if(!html)html='<div style="text-align:center;padding:32px;color:var(--tx3);font-size:9px;font-family:IBM Plex Mono,monospace;letter-spacing:.1em">NO LEADS MATCH FILTER</div>';
-  con.innerHTML=html;updateMeta();
-}
+function renderPipe(pipe){renderInbox(pipe);}
 
 function cardHTML(c){
   const cfg=SC[c.status]||SC.pending;
