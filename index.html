@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALFRED // SIP N' SNACK ERP</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 [data-theme="dark"]{--bg:#07100a;--bg1:#0c160e;--bg2:#121e14;--bg3:#1a2b1d;--bdr:#1e3022;--bdr2:#2a4430;--acc:#00e87a;--acc2:#00b35e;--acc3:#005e35;--accdim:rgba(0,232,122,.08);--am:#f0a500;--amdim:rgba(240,165,0,.1);--rd:#f03c3c;--rddim:rgba(240,60,60,.1);--bl:#3ab4f5;--bldim:rgba(58,180,245,.1);--tx:#e8f5ec;--tx2:#7aaa88;--tx3:#3d5c45;--shadow:rgba(0,0,0,.5);--hole:#0c160e}
@@ -31,6 +31,9 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--bdr);background:var(--bg1);padding:4px 0}
 .ticker-inner{display:inline-block;animation:tick 65s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:9px}
 .ti{display:inline-block;padding:0 18px}
+.gurbani{border-bottom:1px solid var(--bdr);background:var(--bg1);padding:7px 16px 6px;text-align:center}
+.gb-g{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:15px;font-weight:600;color:var(--acc);letter-spacing:.02em;line-height:1.5}
+.gb-e{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--tx3);letter-spacing:.08em;margin-top:1px}
 .ts{color:var(--acc);font-weight:600}.tv{color:var(--tx2)}.tup{color:var(--acc);margin-left:3px}.tdn{color:var(--rd);margin-left:3px}
 @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
@@ -174,6 +177,14 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 .ib-w{color:var(--rd);font-weight:600}
 .noinq .ib-head,.noinq .ib-row{grid-template-columns:minmax(0,1fr) 112px 128px}
 .noinq .ib-inq{display:none}
+.rv-row{display:grid;grid-template-columns:minmax(0,1.6fr) 110px 110px 100px 110px 40px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--bdr);font-size:12.5px;color:var(--tx)}
+.rv-head{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.rv-amt{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--acc)}
+.rv-add input,.rv-add select{background:var(--bg2);border:1px solid var(--bdr2);border-radius:4px;padding:6px 8px;color:var(--tx);font-family:inherit;font-size:12px;min-width:0}
+.rv-x{background:transparent;border:0;color:var(--tx3);cursor:pointer;font-size:13px}
+.rv-x:hover{color:var(--rd)}
+.ib-book{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ib-book input{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--bdr2);border-radius:4px;padding:7px 9px;color:var(--tx);font-family:inherit;font-size:12px}
 .ib-empty{padding:40px;text-align:center;color:var(--tx3);font-size:12px}
 .ib-panel{flex:0 0 360px;background:var(--bg1);border:1px solid var(--bdr);border-radius:6px;padding:18px;position:sticky;top:0;max-height:calc(100vh - 150px);overflow-y:auto;box-sizing:border-box}
 .ib-panel:empty{display:none}
@@ -327,7 +338,11 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 </div>
 
 <div class="wrap">
-<div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
+<div class="gurbani" aria-label="Mool Mantar">
+  <div class="gb-g" lang="pa">ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥</div>
+  <div class="gb-e">Ik Onkar Sat Naam Karta Purakh Nirbhau Nirvair Akaal Moorat Ajooni Saibhang Gur Prasad</div>
+  <div id="ticker" style="display:none"></div>
+</div>
 <div class="body">
 
 <!-- SIDEBAR -->
@@ -337,6 +352,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
     <div class="sbi on" onclick="nav('dash',this)"><span>Dashboard</span></div>
     <div class="sbi" onclick="nav('analytics',this)"><span>Analytics</span></div>
     <div class="sbi" onclick="nav('events',this)"><span>Booked Events</span><span class="sbadge" id="nb-ev">28</span></div>
+    <div class="sbi" onclick="nav('cal',this)"><span>Calendar</span></div>
     <div class="sbi" onclick="nav('revenue',this)"><span>Revenue Tracker</span><span class="sbadge" id="nb-rev">—</span></div>
     <div class="sbi" id="sbi-seq" onclick="nav('seq',this)"><span>Re-Engage</span><span class="sbadge" id="nb-seq">—</span></div>
     <div class="sbi" onclick="nav('ig',this)"><span>IG Pipeline</span><span class="sbadge" id="nb-ig">—</span></div>
@@ -346,7 +362,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
   <div class="sb-sec">
     <div class="sbl">Live Stats</div>
     <div class="sbstat"><div class="sbv" id="sm-active">—</div><div class="sbl2">Active Leads</div></div>
-    <div class="sbstat"><div class="sbv">$28.1K+</div><div class="sbl2">2026 Contracted</div></div>
+    <div class="sbstat"><div class="sbv" id="sm-booked">$0</div><div class="sbl2">Booked revenue</div></div>
     <div class="sbstat"><div class="sbv" id="sm-dep-bal">—</div><div class="sbl2">Deposits Outstanding</div></div>
   </div>
   <div class="sb-sec">
@@ -476,28 +492,44 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'IBM Plex
 
 <!-- DEPOSIT TRACKER -->
 <div class="pg" id="pg-revenue">
+  <div class="ib-top"><div class="ib-title">Revenue tracker <span class="ib-sub">Counts leads marked Booked, starting Dec 1, 2026</span></div></div>
   <div class="g4" style="margin-bottom:16px">
-    <div class="kpi am"><div class="kv" id="dep-total-v">—</div><div class="kl">Total Contracted</div><div class="ks">all events with values</div></div>
-    <div class="kpi"><div class="kv" id="dep-paid-v">—</div><div class="kl">Collected</div><div class="ks">confirmed paid to date</div></div>
-    <div class="kpi rd"><div class="kv" id="dep-bal-v">—</div><div class="kl">Outstanding Balance</div><div class="ks">remaining to collect</div></div>
-    <div class="kpi bl"><div class="kv" id="dep-unknown-v">—</div><div class="kl">No Value On File</div><div class="ks">contracts pending quote</div></div>
+    <div class="kpi"><div class="kv" id="rv-total">$0</div><div class="kl">Booked revenue</div><div class="ks">all bookings recorded here</div></div>
+    <div class="kpi am"><div class="kv" id="rv-count">0</div><div class="kl">Bookings</div><div class="ks">leads marked Booked</div></div>
+    <div class="kpi bl"><div class="kv" id="rv-avg">$0</div><div class="kl">Average booking</div><div class="ks">per event</div></div>
+    <div class="kpi"><div class="kv" id="rv-month">$0</div><div class="kl">Booked this month</div><div class="ks" id="rv-month-l">by booking date</div></div>
   </div>
-  <div class="sh"><div class="sl"></div><div class="st">Monthly Revenue — Contracted vs Collected</div><div class="sl"></div></div>
-  <div class="box" style="margin-bottom:14px"><canvas id="rev-tracker-c" height="100"></canvas></div>
-  <div class="sh"><div class="sl"></div><div class="st">Contracts — Balance Status</div><div class="sl"></div></div>
-  <div class="dep-row dep-hdr">
-    <div>Client</div><div>Event Date</div><div>Total</div><div>Paid</div><div>Balance / Status</div>
+  <div class="ib-list" style="margin-bottom:14px">
+    <div class="rv-row rv-head"><span>Client</span><span>Source</span><span>Event date</span><span>Booked on</span><span>Amount</span><span></span></div>
+    <div id="rv-rows"></div>
+    <div class="rv-row rv-add">
+      <input id="rv-n" placeholder="Client name"><select id="rv-s"><option>Manual</option><option>Instagram</option><option>Wix / email</option><option>Corporate</option></select>
+      <input id="rv-e" type="date"><span style="color:var(--tx3);font-size:11px">today</span><input id="rv-a" type="number" min="0" step="50" placeholder="Amount">
+      <button class="ib-btn" onclick="rvAddManual()">Add</button>
+    </div>
   </div>
-  <div id="dep-rows"></div>
+  <div class="ib-lbl" style="margin-top:4px">By event month</div>
+  <div id="rv-months" class="ib-list"></div>
+</div>
+
+<!-- CALENDAR -->
+<div class="pg" id="pg-cal">
+  <div class="ib-top">
+    <div class="ib-title">Sip N' Snack calendar</div>
+    <div class="ib-tabs" style="margin:0"><button class="ib-tab on" id="cal-m-MONTH" onclick="calMode('MONTH')">Month</button><button class="ib-tab" id="cal-m-WEEK" onclick="calMode('WEEK')">Week</button><button class="ib-tab" id="cal-m-AGENDA" onclick="calMode('AGENDA')">Agenda</button></div>
+    <a class="ib-btn pri" href="https://calendar.google.com/calendar/u/0/r?cid=sipnsnackny@gmail.com" target="_blank">Open in Google Calendar</a>
+  </div>
+  <div class="ib-list" style="padding:0"><iframe id="cal-frame" title="Sip N' Snack Google Calendar" style="border:0;width:100%;height:calc(100vh - 210px);min-height:560px;display:block;background:#fff" frameborder="0" scrolling="no"></iframe></div>
+  <div class="ib-m" style="margin-top:8px">Shows the sipnsnackny@gmail.com calendar live. Click an event to see it; editing opens in Google Calendar. If it shows no events, sign into Google in this browser with an account that can see the calendar.</div>
 </div>
 
 <!-- RE-ENGAGEMENT SEQUENCER -->
 <div class="pg" id="pg-seq">
   <div class="g4" style="margin-bottom:14px">
-    <div class="kpi rd"><div class="kv" id="seq-k1">—</div><div class="kl">Need Re-Engage</div><div class="ks">quoted, no response</div></div>
+    <div class="kpi rd"><div class="kv" id="seq-k1">—</div><div class="kl">Gone quiet</div><div class="ks">you wrote last, 2+ days</div></div>
     <div class="kpi am"><div class="kv" id="seq-k2">—</div><div class="kl">Avg Days Silent</div><div class="ks">since last touch</div></div>
-    <div class="kpi"><div class="kv" id="seq-k3">—</div><div class="kl">Nurture Stage</div><div class="ks">not yet urgent</div></div>
-    <div class="kpi bl"><div class="kv" id="seq-k4">—</div><div class="kl">Total Follow-Ups</div><div class="ks">in active pipeline</div></div>
+    <div class="kpi"><div class="kv" id="seq-k3">—</div><div class="kl">Later stage</div><div class="ks">far-out events</div></div>
+    <div class="kpi bl"><div class="kv" id="seq-k4">—</div><div class="kl">To follow up</div><div class="ks">new Instagram leads</div></div>
   </div>
   <div class="seq-layout">
     <div>
@@ -684,6 +716,7 @@ async function loadSynced(manual){
     if(!r.ok) throw new Error('HTTP '+r.status);
     SYNCED=await r.json(); igsLoadedAt=new Date();
     renderInbox('ig');
+    if(document.getElementById('pg-seq').classList.contains('on'))buildSeq();
     if(!SYNCED.length){const el=document.getElementById('igs-status'); if(el) el.textContent='0 synced leads returned. The database may be paused or blocking access.';}
     if(manual) showToast('IG leads refreshed');
   }catch(e){
@@ -837,6 +870,11 @@ function renderInbox(pipe){
   updateMeta();
 }
 function renderPanel(pipe,all){
+  ibRenderPanel(pipe,all);
+  const st=IB[pipe],el=document.getElementById(pipe+'-panel');
+  if(el&&st.sel&&st.booking){const acts=el.querySelector('.ib-acts');if(acts)acts.insertAdjacentHTML('afterend',`<div class="ib-lbl">Booking amount</div><div class="ib-book"><input id="ib-amt" type="number" min="0" step="50" placeholder="e.g. 1500"><button class="ib-btn pri" onclick="ibConfirmBook('${pipe}')">Confirm booked</button><button class="ib-btn" onclick="IB['${pipe}'].booking=false;renderInbox('${pipe}')">Cancel</button></div>`);}
+}
+function ibRenderPanel(pipe,all){
   const st=IB[pipe],el=document.getElementById(pipe+'-panel');if(!el)return;
   const i=(all||ibItems(pipe)).find(z=>z.key===st.sel);
   if(!i){el.innerHTML='';return;}
@@ -850,16 +888,25 @@ function renderPanel(pipe,all){
       <div class="ib-lbl">Next follow-up</div><input type="date" id="ibs-fu" value="${x.follow_up_date||''}">
       <div class="ib-lbl">Notes</div><textarea id="ibs-notes" placeholder="Called, sending the quote tonight">${ibEsc(x.notes||'')}</textarea>
       <div class="ib-acts"><a class="ib-btn pri" href="https://www.instagram.com/direct/inbox/" target="_blank">Open in Instagram</a>
-        <button class="ib-btn" onclick="ibSynced('replied')">Replied</button><button class="ib-btn" onclick="ibSynced('closed')">Booked</button><button class="ib-btn" onclick="ibSynced('lost')">Lost</button><button class="ib-btn" onclick="ibSynced('save')">Save</button></div>`;
+        <button class="ib-btn" onclick="ibSynced('replied')">Replied</button><button class="ib-btn" onclick="ibAskBook('ig')">Booked</button><button class="ib-btn" onclick="ibSynced('lost')">Lost</button><button class="ib-btn" onclick="ibSynced('save')">Save</button></div>`;
   } else {const c=i.c;
     el.innerHTML=`<div class="ib-ph"><div><div class="ib-pn">${ibEsc(i.name)}</div><div class="ib-ps">${ibEsc(i.sub)}</div></div><button class="ib-x" onclick="ibPick('${pipe}',null)" aria-label="Close">✕</button></div>
       ${c.notes?`<div class="ib-lbl">Where it stands</div><div class="ib-txt">${ibEsc(c.notes)}</div>`:''}
       <div class="ib-lbl">Details</div><div class="ib-kv">${kv('Stage',IB_STAGE[c.status]||c.status)}${kv('Event',c.date)}${kv('Guests',c.guests)}${kv('Venue',c.venue)}${kv('Services',c.food)}${kv('Quote',c.value)}${kv('Contact',c.contact)}${kv('Last touch',c.last)}</div>
       <div class="ib-acts"><button class="ib-btn pri" onclick="openEdit('${c.id}','${c.pipe}')">Edit</button><button class="ib-btn" onclick="openSeqFromCard('${c.id}','${c.pipe}')">Message</button>
-        <button class="ib-btn" onclick="ibManual('${pipe}','${c.id}','closed')">Booked</button><button class="ib-btn" onclick="ibManual('${pipe}','${c.id}','lost')">Lost</button></div>`;
+        <button class="ib-btn" onclick="ibAskBook('${pipe}')">Booked</button><button class="ib-btn" onclick="ibManual('${pipe}','${c.id}','lost')">Lost</button></div>`;
   }
 }
-function ibPick(pipe,key){IB[pipe].sel=key;renderInbox(pipe);}
+function ibPick(pipe,key){IB[pipe].sel=key;IB[pipe].booking=false;renderInbox(pipe);}
+function ibAskBook(pipe){IB[pipe].booking=true;renderInbox(pipe);const i=document.getElementById('ib-amt');if(i)i.focus();}
+function ibConfirmBook(pipe){
+  const amt=+document.getElementById('ib-amt').value;if(!amt){showToast('Enter the booking amount');return;}
+  const key=IB[pipe].sel,i=ibItems(pipe).find(z=>z.key===key);if(!i)return;
+  const ev=i.ev?(i.ev.getFullYear()+'-'+String(i.ev.getMonth()+1).padStart(2,'0')+'-'+String(i.ev.getDate()).padStart(2,'0')):null;
+  rvRecord({key,name:i.name,source:pipe==='ig'?'Instagram':pipe==='wix'?'Wix / email':'Corporate',eventDate:ev,amount:amt});
+  IB[pipe].booking=false;
+  if(i.synced)ibSynced('closed');else ibManual(pipe,i.c.id,'closed');
+}
 function ibSet(pipe,k,v){IB[pipe][k]=v;if(k==='tab'||k==='type')IB[pipe].sel=null;renderInbox(pipe);}
 function ibToggleDates(pipe){IB[pipe].dates=!IB[pipe].dates;renderInbox(pipe);}
 function ibSearch(pipe,v){searches[pipe]=v.toLowerCase();renderInbox(pipe);}
@@ -1080,6 +1127,7 @@ function load(){
       D=JSON.parse(s);
       if(!D.corp) D.corp=JSON.parse(JSON.stringify(DEF.corp));
       if(!D.closedDeposits) D.closedDeposits=[];
+      if(!D.bookings) D.bookings=[];
     } else {
       D=JSON.parse(JSON.stringify(DEF));
       save();
@@ -1090,6 +1138,7 @@ function load(){
     if(!remote) return;
     if(!remote.corp) remote.corp=JSON.parse(JSON.stringify(DEF.corp));
     if(!remote.closedDeposits) remote.closedDeposits=[];
+    if(!remote.bookings) remote.bookings=[];
     D=remote;
     localStorage.setItem('alfred_v5',JSON.stringify(D));
     // Re-render everything with fresh data
@@ -1249,27 +1298,7 @@ function loadTheme(){
 function tickClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{hour12:false,timeZone:'America/New_York'})+' EST';}
 setInterval(tickClock,1000);tickClock();
 
-function buildTicker(){
-  const all=[...D.ig,...D.wix,...D.corp];
-  const active=all.filter(x=>!['closed','lost'].includes(x.status)).length;
-  const items=[
-    {s:'SIP.2026',v:'$28.1K+ contracted',chg:'28 signed contracts',up:true},
-    {s:'CLOSE.2025',v:'18.7%',chg:'45/241 inquiries',up:true},
-    {s:'CLOSE.2026',v:'12.5% YTD',chg:'17/136 — needs work',up:false},
-    {s:'AOV.2026',v:'$1,652',chg:'valued contracts',up:true},
-    {s:'PIPELINE',v:active+' active',chg:'leads in CRM',up:true},
-    {s:'DEP.OUTSTANDING',v:'~$14K+',chg:'to collect 2026',up:true},
-    {s:'ABHINAV.BASSI',v:'$1,200',chg:'due day before Aug 14',up:true},
-    {s:'FARAH.KHALID',v:'$1,000 paid',chg:'balance still owed',up:true},
-    {s:'PEMA',v:'Mar 28 Queens',chg:'CLOSE TODAY',up:false},
-    {s:'POOJA.PATEL',v:'$1,600 · 300g',chg:'hottest IG lead',up:true},
-    {s:'RA.ALI',v:'~$2,400 · 450g',chg:'budget obj stalled',up:false},
-    {s:'FORDHAM.HOLI',v:'600 servings',chg:'Garv Baid · invoice sent',up:true},
-    {s:'2027.BOOKED',v:'Justine Nardone',chg:'May 7 · already signed',up:true},
-  ];
-  const html=items.map(x=>`<span class="ti"><span class="ts">${x.s}</span> <span class="tv">${x.v}</span><span class="${x.up?'tup':'tdn'}">${x.up?'▲':'▼'} ${x.chg}</span></span>`).join('');
-  document.getElementById('ticker').innerHTML=html+html;
-}
+function buildTicker(){}
 
 // ─── NAV ───────────────────────────────────────────────────────────────────────
 function nav(pg,el){
@@ -1282,6 +1311,7 @@ function nav(pg,el){
   if(pg==='events')buildEvents();
   if(pg==='revenue')buildRevenue();
   if(pg==='seq')buildSeq();
+  if(pg==='cal')calMode(window._calMode||'MONTH');
   if(pg==='corp'){renderPipe('corp');renderCorpType('all');}
 }
 
@@ -1544,105 +1574,52 @@ function editPaid(key, currentPaid){
   }
 }
 
+function rvMoney(n){return '$'+Math.round(n||0).toLocaleString();}
 function buildRevenue(){
-  // Merge static EVENTS with CRM closures
-  const staticEv=EVENTS.filter(e=>e.yr>=2026&&e.val);
-  const crmEv=D.closedDeposits||[];
-  const depMap=new Map();
-  staticEv.forEach(e=>depMap.set(e.n, e));
-  crmEv.forEach(e=>depMap.set(e.id,{...e,n:e.n||e.name,fromCRM:true}));
-  const ev2026=Array.from(depMap.values()).filter(e=>e.val);
-
-  let totalVal=0,totalPaid=0,totalBal=0;
-  const noVal=EVENTS.filter(e=>e.yr>=2026&&!e.val).length;
-  ev2026.forEach(e=>{
-    const bal=(e.val||0)-(e.paid||0);
-    totalVal+=e.val||0;totalPaid+=e.paid||0;totalBal+=bal;
-  });
-
-  // KPIs
-  document.getElementById('dep-total-v').textContent='$'+totalVal.toLocaleString();
-  document.getElementById('dep-paid-v').textContent='$'+totalPaid.toLocaleString();
-  document.getElementById('dep-bal-v').textContent='$'+totalBal.toLocaleString();
-  document.getElementById('dep-unknown-v').textContent=noVal;
-  document.getElementById('sm-dep-bal').textContent='$'+totalBal.toLocaleString();
-
-  // Revenue by month chart — merge static + CRM
-  const monthlyRev=new Array(12).fill(0);
-  ev2026.forEach(e=>{
-    const mo=(e.mo||1)-1;
-    if(mo>=0&&mo<12) monthlyRev[mo]+=(e.val||0);
-  });
-  const cc=CC();
-  const revCtx=document.getElementById('rev-tracker-c');
-  if(revCtx){
-    if(window._revTrackerChart){window._revTrackerChart.destroy();}
-    window._revTrackerChart=new Chart(revCtx.getContext('2d'),{
-      type:'bar',
-      data:{labels:MOS,datasets:[
-        {label:'Contracted',data:monthlyRev,backgroundColor:cc.acc+'66',borderColor:cc.acc,borderWidth:1,borderRadius:2},
-        {label:'Collected',data:MOS.map((_,i)=>{
-          let sum=0;ev2026.filter(e=>(e.mo||1)-1===i).forEach(e=>sum+=(e.paid||0));return sum;
-        }),backgroundColor:cc.bl+'66',borderColor:cc.bl,borderWidth:1,borderRadius:2}
-      ]},
-      options:{responsive:true,animation:{duration:500},plugins:{legend:{labels:{color:cc.tx,font:{size:9,family:'IBM Plex Mono'},boxWidth:10}}},
-        scales:{x:{ticks:{color:cc.tx,font:{size:9,family:'IBM Plex Mono'}},grid:{color:cc.grid}},
-                y:{ticks:{color:cc.tx,font:{size:9,family:'IBM Plex Mono'},callback:v=>'$'+v.toLocaleString()},grid:{color:cc.grid}}}}
-    });
-  }
-
-  // Sort by month then date
-  const sorted=[...ev2026].sort((a,b)=>(a.mo||12)-(b.mo||12));
-  document.getElementById('dep-rows').innerHTML=sorted.map(e=>{
-    const bal=(e.val||0)-(e.paid||0);
-    const pct=e.val?Math.round((e.paid||0)/e.val*100):0;
-    let statusLabel,statusClass;
-    if(bal===0){statusLabel='PAID';statusClass='paid';}
-    else if((e.paid||0)>0){statusLabel='PARTIAL';statusClass='partial';}
-    else{statusLabel='DUE';statusClass='due';}
-    const balCol=bal===0?'green':bal<500?'amber':'red';
-    const rowKey=e.id||e.n;
-    const isCRM=!!e.fromCRM;
-    return `<div class="dep-row" style="${isCRM?'border-left:2px solid var(--acc)':''}">
-      <div>
-        <div class="dep-name">${e.n}${isCRM?'<span style="font-family:IBM Plex Mono,monospace;font-size:7px;color:var(--acc2);margin-left:5px;padding:1px 4px;background:var(--accdim);border-radius:2px">CRM</span>':''}</div>
-        ${e.note?`<div style="font-size:9px;color:var(--am);margin-top:1px">${e.note}</div>`:''}
-      </div>
-      <div class="dep-date">${e.dt||'TBD'}</div>
-      <div class="dep-total">$${(e.val||0).toLocaleString()}</div>
-      <div class="dep-paid" style="cursor:pointer" onclick="editPaid('${rowKey}',${e.paid||0})" title="Click to update">
-        $${(e.paid||0).toLocaleString()} <span style="font-size:8px;color:var(--tx3)">(${pct}%)</span>
-        <span style="font-size:8px;color:var(--acc3);margin-left:2px">✎</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px">
-        <div class="dep-bal ${balCol}">${bal===0?'✓':'$'+bal.toLocaleString()}</div>
-        <div class="dep-status ${statusClass}">${statusLabel}</div>
-      </div>
-    </div>`;
-  }).join('');
-  document.getElementById('nb-rev').textContent=sorted.length;
+  const B=(D.bookings||[]).slice().sort((a,b)=>(b.bookedAt||'')>(a.bookedAt||'')?1:-1);
+  const tot=B.reduce((s,b)=>s+(+b.amount||0),0),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const month=B.filter(b=>(b.bookedAt||'').slice(0,7)===ym).reduce((s,b)=>s+(+b.amount||0),0);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('rv-total',rvMoney(tot));set('rv-count',B.length);set('rv-avg',rvMoney(B.length?tot/B.length:0));set('rv-month',rvMoney(month));
+  set('rv-month-l',now.toLocaleDateString([], {month:'long'})+' bookings');
+  const rows=document.getElementById('rv-rows');
+  if(rows)rows.innerHTML=B.length?B.map(b=>`<div class="rv-row"><span style="font-weight:600">${ibEsc(b.name)}</span><span style="color:var(--tx2)">${ibEsc(b.source||'')}</span><span>${b.eventDate?ibFmt(igDate(b.eventDate)):'TBD'}</span><span style="color:var(--tx2)">${b.bookedAt?ibFmt(igDate(b.bookedAt.slice(0,10))):''}</span><span class="rv-amt">${rvMoney(b.amount)}</span><button class="rv-x" aria-label="Remove booking" onclick="rvRemove('${b.id}')">✕</button></div>`).join('')
+    :`<div class="ib-empty">No bookings yet. Mark a lead Booked in any pipeline, or add one below.</div>`;
+  const byM={};B.forEach(b=>{const d=b.eventDate?igDate(b.eventDate):null;const k=d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'):'zzzz';(byM[k]=byM[k]||{n:0,t:0,d}).n++;byM[k].t+=+b.amount||0;});
+  const mm=document.getElementById('rv-months');
+  if(mm)mm.innerHTML=Object.keys(byM).length?Object.keys(byM).sort().map(k=>{const g=byM[k];return `<div class="rv-row" style="grid-template-columns:minmax(0,1fr) 120px 140px"><span>${g.d?g.d.toLocaleDateString([], {month:'long',year:'numeric'}):'No event date'}</span><span style="color:var(--tx2)">${g.n} event${g.n>1?'s':''}</span><span class="rv-amt">${rvMoney(g.t)}</span></div>`;}).join(''):`<div class="ib-empty">Nothing booked yet.</div>`;
+  const nb=document.getElementById('nb-rev');if(nb)nb.textContent=B.length||'—';
+  const sb=document.getElementById('sm-booked');if(sb)sb.textContent=rvMoney(tot);
 }
+function rvRecord(o){if(!D.bookings)D.bookings=[];D.bookings=D.bookings.filter(b=>b.key!==o.key);D.bookings.push(Object.assign({id:uid(),bookedAt:new Date().toISOString()},o));save();buildRevenue();}
+function rvRemove(id){if(!confirm('Remove this booking from the revenue tracker?'))return;D.bookings=(D.bookings||[]).filter(b=>b.id!==id);save();buildRevenue();}
+function rvAddManual(){const n=document.getElementById('rv-n').value.trim(),a=+document.getElementById('rv-a').value;if(!n||!a){showToast('Add a name and amount');return;}
+  rvRecord({key:'manual_'+uid(),name:n,source:document.getElementById('rv-s').value,eventDate:document.getElementById('rv-e').value||null,amount:a});
+  ['rv-n','rv-a','rv-e'].forEach(i=>document.getElementById(i).value='');showToast('Booking added');}
+function calMode(m){window._calMode=m;['MONTH','WEEK','AGENDA'].forEach(x=>{const b=document.getElementById('cal-m-'+x);if(b)b.classList.toggle('on',x===m);});
+  const f=document.getElementById('cal-frame');if(!f)return;
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  f.src='https://calendar.google.com/calendar/embed?src=sipnsnackny%40gmail.com&ctz=America%2FNew_York&mode='+m+'&showPrint=0&showTitle=0&showTz=0&wkst=1&bgcolor=%23ffffff'+(dark?'':'');}
 
-
+let SEQ_LEADS=[];
+function seqFromSynced(x){const ev=x.event_date_iso?igDate(x.event_date_iso):igDate(x.event_date);const last=x.last_message_at?new Date(x.last_message_at):null;
+  return {id:'s_'+x.handle,pipe:'igs',synced:true,name:x.name||('@'+x.handle),handle:'@'+x.handle,date:ev?ibFmt(ev):(x.event_date||''),guests:x.guests||'',venue:x.location||'',food:x.items||'',value:'TBD',
+    contact:[x.phone,x.email].filter(Boolean).join(' · '),last:last?ibFmt(last)+' ('+ibAgo(last)+' ago, '+(x.last_message_from==='us'?'from you':'from them')+')':'',
+    status:x.stage,obj:(x.flags||[]).includes('QUOTE_OWED')?'ghost':'ghost',notes:x.status_summary||x.summary||'',silent:last?Math.floor((Date.now()-last)/864e5):0,from:x.last_message_from};}
 function buildSeq(){
-  const all=[...D.ig,...D.wix,...D.corp];
-  const reLeads=all.filter(x=>!['closed','lost'].includes(x.status));
-  document.getElementById('seq-k1').textContent=all.filter(x=>x.status==='reengage').length;
-  document.getElementById('seq-k2').textContent='14+';
-  document.getElementById('seq-k3').textContent=all.filter(x=>x.status==='nurture').length;
-  document.getElementById('seq-k4').textContent=reLeads.length;
-  document.getElementById('nb-seq').textContent=reLeads.length;
-
-  document.getElementById('seq-list').innerHTML=reLeads.map(l=>{
-    const cfg=SC[l.status]||SC.pending;
-    return `<div class="seq-lead-item${selSeqLead&&selSeqLead.id===l.id?' sel':''}" onclick="selectSeqLead('${l.id}','${l.pipe}')">
-      <div class="seq-lead-name">${l.name}</div>
-      <div class="seq-lead-meta">${l.date||'—'} · ${l.guests||'?'} guests</div>
-      <div class="seq-lead-meta">${l.venue||''}</div>
-      <span class="seq-lead-status tag ${cfg.t}">${cfg.l}</span>
-      ${l.obj?`<span class="seq-lead-status tag tb" style="margin-left:3px">${OBJ_LABELS[l.obj]||l.obj}</span>`:''}
-    </div>`;
-  }).join('');
+  SEQ_LEADS=SYNCED.filter(x=>!['closed','lost'].includes(x.stage)).map(seqFromSynced)
+    .filter(l=>l.from==='us'?l.silent>=2:true).sort((a,b)=>b.silent-a.silent);
+  const quiet=SEQ_LEADS.filter(l=>l.from==='us');
+  document.getElementById('seq-k1').textContent=quiet.length;
+  document.getElementById('seq-k2').textContent=quiet.length?Math.round(quiet.reduce((s,l)=>s+l.silent,0)/quiet.length):'0';
+  document.getElementById('seq-k3').textContent=SEQ_LEADS.filter(l=>l.status==='nurture').length;
+  document.getElementById('seq-k4').textContent=SEQ_LEADS.length;
+  document.getElementById('nb-seq').textContent=SEQ_LEADS.length;
+  document.getElementById('seq-list').innerHTML=SEQ_LEADS.length?SEQ_LEADS.map(l=>`<div class="seq-lead-item${selSeqLead&&selSeqLead.id===l.id?' sel':''}" onclick="selectSeqLead('${l.id}','igs')">
+      <div class="seq-lead-name">${ibEsc(l.name)}</div>
+      <div class="seq-lead-meta">${l.from==='us'?'Silent '+l.silent+' days since your last message':'They wrote last, reply first'}</div>
+      <div class="seq-lead-meta">${ibEsc(l.notes).slice(0,110)}</div>
+    </div>`).join(''):'<div class="ib-empty">No new leads need a nudge right now.</div>';
   if(selSeqLead)renderSeqPanel(selSeqLead);
 }
 
@@ -1680,7 +1657,7 @@ function corpCardHTML(c){
   </div>`;
 }
 function selectSeqLead(id,pipe){
-  selSeqLead=D[pipe].find(x=>x.id===id);
+  selSeqLead=pipe==='igs'?SEQ_LEADS.find(x=>x.id===id):D[pipe].find(x=>x.id===id);
   buildSeq();
 }
 function openSeqFromCard(id,pipe){
